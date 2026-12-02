@@ -1,6 +1,6 @@
-# Update the NODE_VERSION arg in docker-compose.yml to pick a Node version: 18, 16, 14
-ARG NODE_VERSION=20
-FROM mcr.microsoft.com/vscode/devcontainers/javascript-node:0-${NODE_VERSION}
+# NODE_VERSION picks the Node.js major (e.g. 26, 24, 22). Debian 13 (trixie) base.
+ARG NODE_VERSION=26
+FROM mcr.microsoft.com/devcontainers/javascript-node:${NODE_VERSION}-trixie
 
 # VARIANT can be either 'hugo' for the standard version or 'hugo_extended' for the extended version.
 ARG VARIANT=hugo

@@ -27,13 +27,11 @@
       </li>
       {{ end }}
       {{ if hugo.IsMultilingual }}
-      {{ range .Site.Languages }}
-      {{ if eq . $.Site.Language }}
-      <li><a href="#" class="active language">{{ .LanguageName }}</a></li>
+      {{ range .AllTranslations }}
+      {{ if eq .Language $.Site.Language }}
+      <li><a href="#" class="active language">{{ .Language.LanguageName }}</a></li>
       {{ else }}
-      {{ range $.Translations }}
       <li><a href="{{ .Permalink }}" class="">{{ .Language.LanguageName }}</a></li>
-      {{ end }}
       {{ end }}
       {{ end }}
       {{ end }}
